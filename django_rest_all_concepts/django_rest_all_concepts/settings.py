@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'app_007_mixins',
     'app_008_auth',
     'app_009_pagination',
+    'app_010_filtering',
 ]
 
 MIDDLEWARE = [
@@ -172,4 +173,14 @@ JWT_AUTH = {
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 10,  # Set the default page size for pagination
+}
+
+# Django REST Framework settings for filtering
+REST_FRAMEWORK = {
+    # Add the following line to enable filtering
+    # 'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend'],   
+    # Add the following line to enable ordering and search filtering
+    'DEFAULT_FILTER_BACKENDS': ['rest_framework.filters.OrderingFilter', 'rest_framework.filters.SearchFilter'],
+    'SEARCH_PARAM': 'search',  # Set the search parameter name
+    'ORDERING_PARAM': 'ordering',  # Set the ordering parameter name
 }

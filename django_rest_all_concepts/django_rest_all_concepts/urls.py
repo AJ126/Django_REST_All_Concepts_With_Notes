@@ -35,4 +35,5 @@ urlpatterns = [
     path('mixinsapi/', include('app_007_mixins.urls')),
     path('authapi/', include('app_008_auth.urls')),
     path('paginationapi/', include('app_009_pagination.urls')),
+    path('filteringapi/', include('app_010_filtering.urls')),
 ]
