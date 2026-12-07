@@ -34,4 +34,5 @@ urlpatterns = [
     path('viewsetapi/', include('app_006_viewSet.urls')),
     path('mixinsapi/', include('app_007_mixins.urls')),
     path('authapi/', include('app_008_auth.urls')),
+    path('paginationapi/', include('app_009_pagination.urls')),
 ]
