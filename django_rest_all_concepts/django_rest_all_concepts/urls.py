@@ -26,4 +26,5 @@ urlpatterns = [
     path('modelserializationapi/', include('app_004_modelSerialization.urls')),
     path('viewsapi/', include('app_005_views.urls')),
     path('viewsetapi/', include('app_006_viewSet.urls')),
+    path('mixinsapi/', include('app_007_mixins.urls')),
 ]

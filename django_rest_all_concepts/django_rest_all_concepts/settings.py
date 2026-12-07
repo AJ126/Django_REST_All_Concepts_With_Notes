@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'app_004_modelSerialization',
     'app_005_views',
     'app_006_viewSet',
+    'app_007_mixins',
 ]
 
 MIDDLEWARE = [
