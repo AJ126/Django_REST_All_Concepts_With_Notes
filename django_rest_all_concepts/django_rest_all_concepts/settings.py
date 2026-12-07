@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -39,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Django REST Framework
     "rest_framework",
+    # auth token
+    "rest_framework.authtoken",
     # Third-party apps
     "django_filters",
     # CORS headers
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
     'app_005_views',
     'app_006_viewSet',
     'app_007_mixins',
+    'app_008_auth',
 ]
 
 MIDDLEWARE = [
@@ -145,3 +149,20 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
 ]
+
+# Django REST Framework settings token authentication
+REST_FRAMEWORK = {
+    # Following line to use token authentication
+    #'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.TokenAuthentication',],
+    # Following line to use JWT authentication
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework_simplejwt.authentication.JWTAuthentication',],
+    # Following line to use permission classes
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated',],
+}
+
+# JWT settings
+JWT_AUTH = {
+    'JWT_EXPIRATION_DELTA': timedelta(seconds=300),  # Token expiration time
+    'JWT_ALLOW_REFRESH': True,  # Allow token refresh
+    'JWT_REFRESH_EXPIRATION_DELTA': timedelta(days=7),  # Refresh token expiration time
+}

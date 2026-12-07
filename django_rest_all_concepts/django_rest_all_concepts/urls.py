@@ -16,10 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework.authtoken import views as auth_views
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenVerifyView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('apiauth/', include('rest_framework.urls')),
+    path('api-token-auth/', auth_views.obtain_auth_token, name='api_token_auth'),
+    path('api/token/', TokenObtainPairView.as_view()),
+	path('api/token/refresh/', TokenRefreshView.as_view()),
+	path('api/token/verify/', TokenVerifyView.as_view()),
     path('firstapi/', include('app_001_fisrt.urls')),
     path('mixinsapi/', include('app_002_mixins.urls')),
     path('serializationapi/', include('app_003_serialization.urls')),
@@ -27,4 +33,5 @@ urlpatterns = [
     path('viewsapi/', include('app_005_views.urls')),
     path('viewsetapi/', include('app_006_viewSet.urls')),
     path('mixinsapi/', include('app_007_mixins.urls')),
+    path('authapi/', include('app_008_auth.urls')),
 ]
