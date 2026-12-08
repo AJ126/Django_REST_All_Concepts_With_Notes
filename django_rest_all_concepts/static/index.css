@@ -1,0 +1,175 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background: #263c63;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ffc107;
+}
+
+/* Welcome Section */
+
+.hero {
+    background: linear-gradient(135deg, #263c63, #4169a1);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #ffc107;
+    color: #222;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.hero a:hover {
+    background: #e0a800;
+}
+
+/* City Section */
+
+.city-section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.city-section h2 {
+    font-size: 30px;
+    color: #263c63;
+    margin-bottom: 12px;
+}
+
+.city-section .subtitle {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.city-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.city-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.city-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.15);
+}
+
+.city-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.city-card h3 {
+    color: #263c63;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.city-card p {
+    color: #666;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.city-card a {
+    display: inline-block;
+    background: #263c63;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.city-card a:hover {
+    background: #4169a1;
+}
+
+/* Footer */
+
+footer {
+    background: #263c63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+    .city-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .city-container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+{%load static%}
+<html>
+    <head>
+        <title>Pune Jobs</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{% static 'cities.css' %}">
+    </head>
+    <body>
+        <h1>Pune Job Notifications</h1>
+        <div class="container">
+            {% if jobs_list %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Eligibility</th>
+                        <th>Address</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs_list %}
+                    <tr>
+                        <td>{{ job.date|date:"d-m-Y" }}</td>
+                        <td>{{ job.company }}</td>
+                        <td>{{ job.title }}</td>
+                        <td>{{ job.eligibility }}</td>
+                        <td>{{ job.address }}</td>
+                        <td>{{ job.email }}</td>
+                        <td>{{ job.phonenumber }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <h3 class="no-data">No Pune Jobs Available!</h3>
+            {% endif %}
+            <div class="pagination">
+                {% if jobs_list.has_previous %}
+                    <a href="?page=1">First</a>
+                    <a href="?page={{ jobs_list.previous_page_number }}">Previous</a>
+                {% endif %}
+                <span class="page-info">
+                    Page {{ jobs_list.number }} of {{ jobs_list.paginator.num_pages }}
+                </span>
+                {% if jobs_list.has_next %}
+                    <a href="?page={{ jobs_list.next_page_number }}">Next</a>
+                    <a href="?page={{ jobs_list.paginator.num_pages }}">Last</a>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>

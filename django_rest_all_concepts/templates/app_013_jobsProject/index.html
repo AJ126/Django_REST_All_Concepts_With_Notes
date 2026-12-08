@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Home</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h2>JobPortal</h2>
+        <nav>
+            <a href="{%url 'home'%}">Home</a>
+            <a href="#cities">Cities</a>
+        </nav>
+    </header>
+    <!-- Welcome Section -->
+    <section class="hero">
+        <h1>Find Your Dream Job</h1>
+        <p>
+            Explore the latest job opportunities across major Indian cities.
+        </p>
+        <a href="#cities">Explore Jobs</a>
+    </section>
+    <!-- City Section -->
+    <section class="city-section" id="cities">
+        <h2>Browse Jobs By City</h2>
+        <p class="subtitle">
+            Select your preferred city to explore available job notifications.
+        </p>
+        <div class="city-container">
+            <!-- Hyderabad -->
+            <div class="city-card">
+                <div class="city-icon">🏙️</div>
+                <h3>Hyderabad</h3>
+                <p>Explore the latest job opportunities in Hyderabad.</p>
+                <a href="{% url 'hydjobs' %}">View Jobs</a>
+            </div>
+            <!-- Bangalore -->
+            <div class="city-card">
+                <div class="city-icon">💻</div>
+                <h3>Bangalore</h3>
+                <p>Find IT and software development opportunities.</p>
+                <a href="{% url 'blorejobs' %}">View Jobs</a>
+            </div>
+            <!-- Pune -->
+            <div class="city-card">
+                <div class="city-icon">🏢</div>
+                <h3>Pune</h3>
+                <p>Discover job openings in Pune city.</p>
+                <a href="{% url 'punejobs' %}">View Jobs</a>
+            </div>
+            <!-- Chennai -->
+            <div class="city-card">
+                <div class="city-icon">🌆</div>
+                <h3>Chennai</h3>
+                <p>Check out the latest Chennai job notifications.</p>
+                <a href="{% url 'chennaijobs' %}">View Jobs</a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 JobPortal. All Rights Reserved.
+        </p>
+    </footer>
+</body>
+</html>

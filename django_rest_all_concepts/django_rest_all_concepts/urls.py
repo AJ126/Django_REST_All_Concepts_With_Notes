@@ -38,4 +38,5 @@ urlpatterns = [
     path('filteringapi/', include('app_010_filtering.urls')),
     path('nestedserializersapi/', include('app_011_nested_serializers.urls')),
     path('thirdpartyapi/', include('app_012_third_party_API.urls')),
+    path('jobapi/', include('app_013_jobsProject.urls'))
 ]

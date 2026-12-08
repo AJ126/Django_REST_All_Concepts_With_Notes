@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'app_010_filtering',
     'app_011_nested_serializers',
     'app_012_third_party_API',
+    'app_013_jobsProject',
 ]
 
 MIDDLEWARE = [
@@ -138,6 +139,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR, "static"] # static folder path
 
 
 # Email
