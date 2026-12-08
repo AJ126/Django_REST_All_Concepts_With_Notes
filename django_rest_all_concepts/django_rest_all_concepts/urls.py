@@ -37,4 +37,5 @@ urlpatterns = [
     path('paginationapi/', include('app_009_pagination.urls')),
     path('filteringapi/', include('app_010_filtering.urls')),
     path('nestedserializersapi/', include('app_011_nested_serializers.urls')),
+    path('thirdpartyapi/', include('app_012_third_party_API.urls')),
 ]

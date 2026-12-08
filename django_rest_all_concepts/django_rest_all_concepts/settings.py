@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'app_009_pagination',
     'app_010_filtering',
     'app_011_nested_serializers',
+    'app_012_third_party_API',
 ]
 
 MIDDLEWARE = [
@@ -76,7 +77,7 @@ ROOT_URLCONF = 'django_rest_all_concepts.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR, 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
