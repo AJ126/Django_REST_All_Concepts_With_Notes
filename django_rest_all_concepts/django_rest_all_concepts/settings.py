@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'app_008_auth',
     'app_009_pagination',
     'app_010_filtering',
+    'app_011_nested_serializers',
 ]
 
 MIDDLEWARE = [
