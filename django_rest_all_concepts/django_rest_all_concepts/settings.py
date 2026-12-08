@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     "django_filters",
     # CORS headers
     "corsheaders",
+    # swagger changes
+    'drf_yasg',
     'app_001_fisrt',
     'app_002_mixins',
     'app_003_serialization',
