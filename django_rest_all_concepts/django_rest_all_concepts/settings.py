@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'app_011_nested_serializers',
     'app_012_third_party_API',
     'app_013_jobsProject',
+    'app_014_method_API_view',
 ]
 
 MIDDLEWARE = [
