@@ -1,3 +1,5 @@
+# Django dumpdata and loaddata Commands
+
 # Django – dumpdata and loaddata Commands
 
 ## 1. What is dumpdata?
@@ -209,3 +211,70 @@ Perform these tasks:
 6. Import `emp.json` into another suitable database.
 
 **Expected result:** You should understand how to export, back up, and import Django model data using `dumpdata` and `loaddata`.
+
+---
+
+## 7. Django dumpdata Command
+
+The `dumpdata` command is used to export data from the database into a fixture format.
+
+By default, Django exports data in JSON format.
+
+### 7.1 Display all records in the terminal
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo
+```
+
+**Explanation:**
+
+- `dumpdata` is the Django management command.
+- `app_002_mixins` is the application name.
+- `testInfo` is the model name.
+- The command displays the model's records in JSON format.
+
+### 7.2 Display formatted JSON data
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo --indent 4
+```
+
+The `--indent 4` option formats the JSON output with four spaces of indentation, making it easier to read.
+
+### 7.3 Export JSON data into a file
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo --indent 4 > emp.json
+```
+
+**Explanation:**
+
+- `>` is a command-line output redirection operator.
+- It redirects the command output into a file.
+- `emp.json` is the file where the exported data is stored.
+
+### 7.4 Explicitly specify JSON format
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo --format json --indent 4 > emp.json
+```
+
+Here, `--format json` explicitly specifies JSON as the output format.
+
+### 7.5 Export data in XML format
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo --format xml --indent 4
+```
+
+This command displays the exported data in XML format.
+
+To save the XML output into a file:
+
+```bash
+python manage.py dumpdata app_002_mixins.testInfo --format xml --indent 4 > emp.xml
+```
+
+**Note:** The `dumpdata` command exports data; it does not delete or modify the original database records.
+
+---
